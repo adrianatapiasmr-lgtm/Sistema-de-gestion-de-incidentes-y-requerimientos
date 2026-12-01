@@ -2467,21 +2467,14 @@ def confirmar_transferencia():
 
         if conexion:
             conexion.close()
-
-# ==================================================
+  # ==================================================
 # FUNCIÓN: TRANSFERIR CASOS A LA BD PRINCIPAL
 # ==================================================
 
-
 @app.route("/transferir-casos", methods=["POST"])
-def transferir():
 
     try:
 
-        # Ejecutamos la función encargada de transferir los casos.
-        resultado = transferir_casos()
-
-        # Guardamos el resumen de la transferencia en la sesión.
         session["resultado_transferencia"] = {
             "insertados": resultado["insertados"],
             "eliminados": resultado["eliminados_temporal"],
@@ -2490,192 +2483,12 @@ def transferir():
             "error_limpieza": resultado["error_limpieza"]
         }
 
-        # Volvemos a abrir el modal para mostrar los casos que permanecen temporalmente.
         session["mostrar_resultados_carga"] = True
         session["abrir_modal_carga"] = True
 
-        # Preparamos un mensaje para informar el resultado de la transferencia.
         session["mensaje_carga"] = "Transferencia finalizada."
 
-        session["detalle_carga"] = (
-            f"Casos enviados: {resultado['insertados']} | "
-            f"Duplicados que permanecen para revisión: {len(resultado['duplicados'])}."
-        )
-
-        # Regresamos a la página de asignación para mostrar el resultado.
-        return redirect(url_for("mostrar_asignacion"))
-
-    except Exception as e:
-
-        # Conservamos el mensaje de error de la transferencia.
-        session["error_transferencia"] = (
-            "No fue posible completar la transferencia. "
-            "Verifica que todos los casos tengan una sede seleccionada "
-            "y vuelve a intentarlo."
-        )
-
-        # Mantenemos visible el modal con los resultados de la carga.
-        session["mostrar_resultados_carga"] = True
-        session["abrir_modal_carga"] = True
-
-        return redirect(url_for("mostrar_asignacion"))
-
-@app.route("/actualizar-caso", methods=["POST"])
-def guardar_caso():
-    """
-    Recibe los cambios de un caso válido y solicita su actualización.
-    Regresa a asignación mostrando nuevamente el modal de carga.
-    """
-
-    try:
-        # Recuperamos el código original para identificar el caso.
-        codigo_original = request.form.get("codigo_original", "").strip()
-
-        # Recuperamos todos los datos modificados desde el formulario.
-        datos = {
-            "codigo_caso": request.form.get("codigo_caso", "").strip(),
-            "estado": request.form.get("estado", "").strip(),
-            "descripcion": request.form.get("descripcion", "").strip(),
-            "prioridad": request.form.get("prioridad", "").strip(),
-            "fecha_apertura": request.form.get("fecha_apertura", "").strip(),
-            "es_vip": request.form.get("es_vip", "No").strip(),
-            "nombre_sede": request.form.get("nombre_sede", "").strip(),
-            "observaciones": request.form.get("observaciones", "").strip()
-        }
-
-        # Validamos y guardamos los cambios en la base temporal.
-        resultado = actualizar_caso(codigo_original, datos)
-
-        # Recuperamos los errores encontrados, si existen.
-        detalle = " ".join(resultado.get("errores", []))
-
-        # Actualizamos el código registrado en la última carga si fue modificado.
-        if resultado.get("valido"):
-            codigos_carga = session.get("codigos_carga", [])
-
-            if codigo_original in codigos_carga:
-                indice = codigos_carga.index(codigo_original)
-                codigos_carga[indice] = resultado["codigo_caso"]
-
-            session["codigos_carga"] = codigos_carga
-
-        # Guardamos el resultado para mostrarlo en el modal.
-        session["mensaje_carga"] = resultado["mensaje"]
-        session["detalle_carga"] = detalle
-        session["mostrar_resultados_carga"] = True
-        session["abrir_modal_carga"] = True
-
-        # Regresamos a la pantalla de asignación.
-        return redirect(url_for("mostrar_asignacion"))
-
-    except Exception as error:
-
-        # Conservamos el error técnico en la terminal.
-        print(f"ERROR AL ACTUALIZAR EL CASO: {error}")
-
-        # Informamos el problema dentro del modal.
-        session["mensaje_carga"] = "No fue posible actualizar el caso."
-        session["detalle_carga"] = ""
-        session["mostrar_resultados_carga"] = True
-        session["abrir_modal_carga"] = True
-
-        return redirect(url_for("mostrar_asignacion"))
-
-
-@app.route("/actualizar-casos", methods=["POST"])
-def actualizar_casos_multiples():
-
-    # Inicializamos las listas del resultado.
-    actualizados = []
-    pendientes = []
-
-    try:
-        # Recuperamos todos los registros enviados desde la tabla.
-        registros = json.loads(request.form.get("registros", "[]"))
-        # Mostramos cuántos registros llegaron desde el formulario.
-        print("TOTAL DE REGISTROS RECIBIDOS:", len(registros))
-        print("DATOS RECIBIDOS:", registros)
-        # Procesamos cada registro individualmente.
-        for registro in registros:
-
-            codigo_original = registro.get("codigo_original", "").strip()
-
-            datos = {
-                "codigo_caso": registro.get("codigo_caso", "").strip(),
-                "estado": registro.get("estado", "").strip(),
-                "descripcion": registro.get("descripcion", "").strip(),
-                "prioridad": registro.get("prioridad", "").strip(),
-                "fecha_apertura": registro.get("fecha_apertura", "").strip(),
-                "es_vip": registro.get("es_vip", "No").strip(),
-                "nombre_sede": registro.get("nombre_sede", "").strip(),
-                "observaciones": registro.get("observaciones", "").strip()
-            }
-
-            # Reutilizamos la validación y actualización individual.
-            resultado = actualizar_caso(codigo_original, datos)
-            # Mostramos el resultado de la validación de cada registro.
-            print("RESULTADO DE ACTUALIZACIÓN:", codigo_original, resultado)
-
-            if resultado.get("valido"):
-
-                codigo_nuevo = resultado["codigo_caso"]
-
-                # Actualizamos el identificador de la última carga.
-                codigos_carga = session.get("codigos_carga", [])
-
-                if codigo_original in codigos_carga:
-                    indice = codigos_carga.index(codigo_original)
-                    codigos_carga[indice] = codigo_nuevo
-                    session["codigos_carga"] = codigos_carga
-
-                actualizados.append(codigo_nuevo)
-
-            else:
-                # Conservamos los errores para mostrarlos al usuario.
-                pendientes.append({
-                    "codigo": codigo_original,
-                    "errores": resultado.get("errores", [])
-                })
-
-        # Construimos el resumen de la operación.
-        partes = [
-            f"Registros actualizados: {len(actualizados)}.",
-            f"Registros pendientes de corrección: {len(pendientes)}."
-        ]
-
-        if actualizados:
-            partes.append(
-                "Actualizados: " + ", ".join(actualizados)
-            )
-
-        if pendientes:
-            partes.append(
-                "Pendientes: " + "; ".join(
-                    f"{registro['codigo']}: {', '.join(registro['errores'])}"
-                    for registro in pendientes
-                )
-            )
-
-        # Guardamos el resumen para mostrarlo en el modal.
-        session["mensaje_carga"] = "Procesamiento de cambios finalizado."
-        session["detalle_carga"] = " ".join(partes)
-        session["mostrar_resultados_carga"] = True
-        session["abrir_modal_carga"] = True
-
-        return redirect(url_for("mostrar_asignacion"))
-
-    except Exception as error:
-
-        # Conservamos el error técnico para facilitar su revisión.
-        print(f"ERROR AL ACTUALIZAR LOS CASOS: {error}")
-
-        session["mensaje_carga"] = "No fue posible actualizar todos los registros."
-        session["detalle_carga"] = ""
-        session["mostrar_resultados_carga"] = True
-        session["abrir_modal_carga"] = True
-
-        return redirect(url_for("mostrar_asignacion"))
-
+ 
 # ==================================================
 # FUNCIÓN: ACTUALIZAR TODOS LOS CASOS CORRECTOS
 # ==================================================

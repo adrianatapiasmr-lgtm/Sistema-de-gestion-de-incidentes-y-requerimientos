@@ -2890,8 +2890,81 @@ def guardar_registro_invalido():
 # GUARDAR TODOS LOS REGISTROS INVÁLIDOS
 # ==================================================
 
+#@app.route("/corregir-todos-registros-invalidos", methods=["POST"])
+#def guardar_todos_registros_invalidos():
 @app.route("/corregir-todos-registros-invalidos", methods=["POST"])
 def guardar_todos_registros_invalidos():
+
+    try:
+
+        registros = request.get_json(silent=True)
+
+        print("===================================")
+        print("REGISTROS RECIBIDOS")
+        print(registros)
+        print("===================================")
+
+        if not isinstance(registros, list):
+            return jsonify({
+                "exito": False,
+                "mensaje": "No se recibió una lista válida de registros."
+            }), 400
+
+        resultados = []
+
+        codigos_carga = session.get("codigos_carga", [])
+        ids_invalidos_carga = session.get("ids_invalidos_carga", [])
+
+        for registro in registros:
+
+            try:
+
+                id_registro = int(registro["id_registro"])
+
+                # CAMBIO IMPORTANTE
+                datos = registro.get("datos", {})
+
+                campos_adicionales = registro.get(
+                    "campos_adicionales",
+                    []
+                )
+
+                resultado = corregir_registro_invalido(
+                    id_registro,
+                    datos,
+                    campos_adicionales
+                )
+
+                resultados.append({
+                    "id_registro": id_registro,
+                    "valido": resultado["valido"]
+                })
+
+            except Exception as error:
+
+                print(f"ERROR REGISTRO {id_registro}: {error}")
+
+                resultados.append({
+                    "id_registro": id_registro,
+                    "valido": False,
+                    "mensaje": str(error)
+                })
+
+        return jsonify({
+            "exito": True,
+            "resultados": resultados
+        })
+
+    except Exception as error:
+
+        import traceback
+
+        traceback.print_exc()
+
+        return jsonify({
+            "exito": False,
+            "mensaje": str(error)
+        }), 500
 
     # Recuperamos la lista de registros enviados desde la interfaz.
     registros = request.get_json(silent=True)

@@ -105,7 +105,13 @@ def recomendar_tecnicos(codigo_caso):
                 s.nombre_sede,
                 h.hora_inicio,
                 h.hora_fin,
-                COUNT(a.id_asignacion) AS carga
+             COUNT(
+                  CASE
+                      WHEN DATE(a.fecha_asignacion) = CURDATE()
+                      THEN a.id_asignacion
+                      ELSE NULL
+                   END
+               ) AS carga
             FROM tecnicos t
             INNER JOIN sedes s
                 ON t.id_sede = s.id_sede

@@ -2892,6 +2892,8 @@ def guardar_registro_invalido():
 
 #@app.route("/corregir-todos-registros-invalidos", methods=["POST"])
 #def guardar_todos_registros_invalidos():
+
+print("ENTRÓ A guardar_todos_registros_invalidos")
 @app.route("/corregir-todos-registros-invalidos", methods=["POST"])
 def guardar_todos_registros_invalidos():
 
@@ -2955,16 +2957,19 @@ def guardar_todos_registros_invalidos():
             "resultados": resultados
         })
 
-    except Exception as error:
+   except Exception as error:
 
-        import traceback
+    import traceback
 
-        traceback.print_exc()
+    print("================================")
+    print("ERROR EN GUARDAR TODOS")
+    traceback.print_exc()
+    print("================================")
 
-        return jsonify({
-            "exito": False,
-            "mensaje": str(error)
-        }), 500
+    return jsonify({
+        "exito": False,
+        "mensaje": str(error)
+    }), 500
 
     # Recuperamos la lista de registros enviados desde la interfaz.
     registros = request.get_json(silent=True)

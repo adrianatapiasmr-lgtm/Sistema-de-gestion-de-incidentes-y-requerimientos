@@ -2892,8 +2892,6 @@ def guardar_registro_invalido():
 
 #@app.route("/corregir-todos-registros-invalidos", methods=["POST"])
 #def guardar_todos_registros_invalidos():
-
-print("ENTRÓ A guardar_todos_registros_invalidos")
 @app.route("/corregir-todos-registros-invalidos", methods=["POST"])
 def guardar_todos_registros_invalidos():
 
@@ -2914,16 +2912,12 @@ def guardar_todos_registros_invalidos():
 
         resultados = []
 
-        codigos_carga = session.get("codigos_carga", [])
-        ids_invalidos_carga = session.get("ids_invalidos_carga", [])
-
         for registro in registros:
 
             try:
 
                 id_registro = int(registro["id_registro"])
 
-                # CAMBIO IMPORTANTE
                 datos = registro.get("datos", {})
 
                 campos_adicionales = registro.get(
@@ -2944,10 +2938,12 @@ def guardar_todos_registros_invalidos():
 
             except Exception as error:
 
-                print(f"ERROR REGISTRO {id_registro}: {error}")
+                print(
+                    f"ERROR REGISTRO {registro.get('id_registro')}: {error}"
+                )
 
                 resultados.append({
-                    "id_registro": id_registro,
+                    "id_registro": registro.get("id_registro"),
                     "valido": False,
                     "mensaje": str(error)
                 })
@@ -2957,107 +2953,22 @@ def guardar_todos_registros_invalidos():
             "resultados": resultados
         })
 
-   except Exception as error:
+    except Exception as error:
 
-    import traceback
+        import traceback
 
-    print("================================")
-    print("ERROR EN GUARDAR TODOS")
-    traceback.print_exc()
-    print("================================")
+        print("================================")
+        print("ERROR EN GUARDAR TODOS")
+        traceback.print_exc()
+        print("================================")
 
-    return jsonify({
-        "exito": False,
-        "mensaje": str(error)
-    }), 500
-
-    # Recuperamos la lista de registros enviados desde la interfaz.
-    registros = request.get_json(silent=True)
-
-    if not isinstance(registros, list):
         return jsonify({
             "exito": False,
-            "mensaje": "No se recibió una lista válida de registros."
-        }), 400
-
-    resultados = []
-
-    # Recuperamos las listas de seguimiento de la sesión.
-    codigos_carga = session.get("codigos_carga", [])
-    ids_invalidos_carga = session.get("ids_invalidos_carga", [])
-
-    # Procesamos cada registro de manera independiente.
-    for registro in registros:
-
-        try:
-            id_registro = int(registro["id_registro"])
-            datos = registro["datos"]
-            campos_adicionales = registro.get("campos_adicionales", [])
-
-            # Aplicamos la misma corrección y validación del guardado individual.
-            resultado = corregir_registro_invalido(
-                id_registro,
-                datos,
-                campos_adicionales
-            )
-
-            if resultado["valido"]:
-
-                codigo = datos["codigo_caso"]
-
-                # Registramos el caso que pasó correctamente a válidos.
-                if codigo not in codigos_carga:
-                    codigos_carga.append(codigo)
-
-                # Retiramos el registro de la lista de inválidos.
-                ids_invalidos_carga = [
-                    identificador
-                    for identificador in ids_invalidos_carga
-                    if int(identificador) != id_registro
-                ]
-
-            resultados.append({
-                "id_registro": id_registro,
-                "valido": resultado["valido"],
-                "mensaje": resultado.get("mensaje", "")
-            })
-
-        except Exception as error:
-
-            # Un error individual no detiene el procesamiento de los demás.
-            print(
-                f"ERROR AL PROCESAR EL REGISTRO {registro.get('id_registro')}: {error}"
-            )
-
-            resultados.append({
-                "id_registro": registro.get("id_registro"),
-                "valido": False,
-                "mensaje": "No fue posible procesar este registro."
-            })
-
-    # Actualizamos el seguimiento de los registros en la sesión.
-    session["codigos_carga"] = codigos_carga
-    session["ids_invalidos_carga"] = ids_invalidos_carga
-
-    # Conservamos abierto el modal de resultados.
-    session["mostrar_resultados_carga"] = True
-    session["abrir_modal_carga"] = True
-
-    # Calculamos el resumen del procesamiento.
-    corregidos = sum(1 for r in resultados if r["valido"])
-    pendientes = len(resultados) - corregidos
-
-    return jsonify({
-        "exito": True,
-        "total": len(resultados),
-        "corregidos": corregidos,
-        "pendientes": pendientes,
-        "resultados": resultados
-    })
+            "mensaje": str(error)
+        }), 500
 
 
-
-# ==================================================
+   # ==================================================
 # FUNCIÓN: ELIMINAR CASO CORRECTO
 # ==================================================
 

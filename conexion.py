@@ -12,16 +12,12 @@ from mysql.connector import Error
 # ==================================================
 
 # Datos de acceso al servidor MySQL.
-import os
-
 CONFIGURACION_DB = {
-    "host": os.getenv("DB_HOST"),
-    "port": int(os.getenv("DB_PORT", 3306)),
-    "user": os.getenv("DB_USER"),
-    "password": os.getenv("DB_PASSWORD")
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "Arianis891541*",
 }
-
-DB_NAME = os.getenv("DB_NAME")
 
 # ==================================================
 # FUNCIÓN: CONECTAR A UNA BASE DE DATOS
@@ -58,10 +54,19 @@ def conectar_bd(nombre_bd):
 # ==================================================
 
 def conectar_temporal():
-    return conectar_bd(os.getenv("DB_NAME"))
+
+    # Establecemos la conexión con la base de datos temporal.
+    return conectar_bd("mesa_servicio_temporal")
+
+
+# ==================================================
+# FUNCIÓN: CONECTAR A LA BASE PRINCIPAL
+# ==================================================
 
 def conectar_principal():
-    return conectar_bd(os.getenv("DB_NAME"))
+
+    # Establecemos la conexión con la base de datos principal.
+    return conectar_bd("mesa_servicio_v2")
 
 
 ### Pruebas a las BDS

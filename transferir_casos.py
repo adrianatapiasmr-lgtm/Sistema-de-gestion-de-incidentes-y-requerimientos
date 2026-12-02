@@ -62,7 +62,7 @@ def transferir_casos():
                 fecha_registro,
                 es_vip,
                 nombre_sede
-            FROM casos_temporales
+            FROM casos
         """)
 
         # Recuperamos todos los registros temporales.
@@ -239,7 +239,7 @@ def transferir_casos():
 
             # Preparamos la consulta de eliminación.
             consulta_eliminar = """
-                DELETE FROM casos_temporales
+                DELETE FROM casos
                 WHERE codigo_caso = %s
             """
 

@@ -70,16 +70,17 @@ def consultar_registros_invalidos():
 
         # Recorremos los registros para interpretar los campos JSON.
         for registro in registros:
-    
+
+        # Convertimos los errores a una lista de Python.
           if isinstance(registro["errores"], str):
              registro["errores"] = json.loads(registro["errores"])
-
+              
+        # Convertimos los campos adicionales a una lista de Python.
           if isinstance(registro["campos_adicionales"], str):
-        registro["campos_adicionales"] = json.loads(
-            registro["campos_adicionales"]
-          )
-# Devolvemos todos los registros consultados.
-return registros
+             registro["campos_adicionales"] = json.loads(registro["campos_adicionales"])
+              
+        # Devolvemos todos los registros consultados.
+        return registros
 
 
 

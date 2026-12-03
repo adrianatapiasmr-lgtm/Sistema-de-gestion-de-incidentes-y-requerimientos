@@ -80,7 +80,48 @@ def login():
     if request.method == "GET":
         return render_template_string(
             plantilla,
-            mensaje_error=request.args.get("error", "")
+            mensaje_error=request.args.get("error", "")# ==================================================
+# FUNCIÓN: REINICIAR ASIGNACIONES
+# ==================================================
+@app.route("/reiniciar-asignaciones", methods=["POST"])
+@requiere_login
+def reiniciar_asignaciones():
+
+    conexion = None
+    cursor = None
+
+    try:
+        conexion = conectar_principal()
+        cursor = conexion.cursor()
+
+        cursor.execute("DELETE FROM asignaciones")
+
+        conexion.commit()
+
+        return redirect(url_for(
+            "mostrar_dashboard",
+            mensaje="Todas las asignaciones fueron eliminadas correctamente."
+        ))
+
+    except Exception as error:
+
+        if conexion:
+            conexion.rollback()
+
+        print(f"ERROR AL REINICIAR ASIGNACIONES: {error}")
+
+        return redirect(url_for(
+            "mostrar_dashboard",
+            error="No fue posible reiniciar las asignaciones."
+        ))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if conexion:
+            conexion.close()
         )
 
     # Recuperamos las credenciales escritas en el formulario.
@@ -1640,7 +1681,49 @@ def mostrar_tecnicos():
         if conexion:
             conexion.close()
 
+# ==================================================
+# FUNCIÓN: REINICIAR ASIGNACIONES
+# ==================================================
+@app.route("/reiniciar-asignaciones", methods=["POST"])
+@requiere_login
+def reiniciar_asignaciones():
 
+    conexion = None
+    cursor = None
+
+    try:
+        conexion = conectar_principal()
+        cursor = conexion.cursor()
+
+        cursor.execute("DELETE FROM asignaciones")
+
+        conexion.commit()
+
+        return redirect(url_for(
+            "mostrar_dashboard",
+            mensaje="Todas las asignaciones fueron eliminadas correctamente."
+        ))
+
+    except Exception as error:
+
+        if conexion:
+            conexion.rollback()
+
+        print(f"ERROR AL REINICIAR ASIGNACIONES: {error}")
+
+        return redirect(url_for(
+            "mostrar_dashboard",
+            error="No fue posible reiniciar las asignaciones."
+        ))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if conexion:
+            conexion.close()
+            
 @app.route("/eliminar-caso-asignacion", methods=["POST"])
 def eliminar_caso_asignacion():
 

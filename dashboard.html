@@ -434,16 +434,40 @@ h1 {
 
             </section>
         
-            <!-- Acciones rápidas para demostración -->
+            <<!-- Acciones rápidas para demostración -->
 
 <div
     style="
         margin-bottom:25px;
         display:flex;
-        gap:10px;
         justify-content:flex-end;
     "
 >
+
+    <form
+        action="/reiniciar-asignaciones"
+        method="POST"
+        onsubmit="return confirm(
+            '¿Desea reiniciar todas las asignaciones?'
+        );"
+    >
+        <button
+            type="submit"
+            style="
+                background:#dc3545;
+                color:white;
+                border:none;
+                padding:12px 18px;
+                border-radius:6px;
+                cursor:pointer;
+                font-weight:bold;
+            "
+        >
+            🧹 Reiniciar Simulación
+        </button>
+    </form>
+
+</div>
 
     <form
         action="/reiniciar-asignaciones"

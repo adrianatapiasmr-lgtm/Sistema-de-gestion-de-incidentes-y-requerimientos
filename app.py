@@ -2390,6 +2390,18 @@ def cargar_csv():
         return redirect(url_for("mostrar_asignacion"))
 
     try:
+        # Limpiamos la carga temporal anterior.
+
+        conexion_temp = conectar_temporal()
+        cursor_temp = conexion_temp.cursor()
+
+        cursor_temp.execute("DELETE FROM casos_temporales")
+        cursor_temp.execute("DELETE FROM registros_invalidos")
+
+        conexion_temp.commit()
+
+        cursor_temp.close()
+        conexion_temp.close()
 
         # Leemos y validamos los registros del archivo CSV.
         registros = leer_csv(archivo)

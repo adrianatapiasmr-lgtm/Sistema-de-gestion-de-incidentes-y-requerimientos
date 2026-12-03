@@ -81,7 +81,7 @@ def login():
         return render_template_string(
             plantilla,
             mensaje_error=request.args.get("error", "")
-            
+        )    
 
     # Recuperamos las credenciales escritas en el formulario.
     usuario = request.form.get("usuario", "").strip()

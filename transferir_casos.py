@@ -68,6 +68,19 @@ def transferir_casos():
         # Recuperamos todos los registros temporales.
         registros = cursor_temporal.fetchall()
 
+        print("====================================")
+        print("REGISTROS ENCONTRADOS:", len(registros))
+
+        for registro in registros:
+          print(
+              "CODIGO:",
+              registro[0],
+              "| SEDE:",
+              registro[10]
+          )
+
+         print("====================================")
+
         # Si no existen casos, finalizamos la operación.
         if not registros:
             return {

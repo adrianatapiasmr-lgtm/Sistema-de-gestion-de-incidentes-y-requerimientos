@@ -2571,13 +2571,16 @@ def transferir():
     except Exception as e:
 
         # Conservamos el mensaje de error de la transferencia.
-        session["error_transferencia"] = (
-            "No fue posible completar la transferencia. "
-            "Verifica que todos los casos tengan una sede seleccionada "
-            "y vuelve a intentarlo."
-        )
+        import traceback
 
-        # Mantenemos visible el modal con los resultados de la carga.
+        print("====================================")
+        print("ERROR REAL DE TRANSFERENCIA")
+        print(str(e))
+        traceback.print_exc()
+        print("====================================")
+
+        session["error_transferencia"] = str(e)
+
         session["mostrar_resultados_carga"] = True
         session["abrir_modal_carga"] = True
 

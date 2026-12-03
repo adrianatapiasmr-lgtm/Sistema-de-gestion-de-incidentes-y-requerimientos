@@ -433,7 +433,42 @@ h1 {
                 </div>
 
             </section>
+        
+            <!-- Acciones rápidas para demostración -->
 
+<div
+    style="
+        margin-bottom:25px;
+        display:flex;
+        gap:10px;
+        justify-content:flex-end;
+    "
+>
+
+    <form
+        action="/reiniciar-asignaciones"
+        method="POST"
+        onsubmit="return confirm(
+            '¿Desea eliminar todas las asignaciones y dejar los casos disponibles nuevamente?'
+        );"
+    >
+        <button
+            type="submit"
+            style="
+                background:#dc3545;
+                color:white;
+                border:none;
+                padding:12px 18px;
+                border-radius:6px;
+                cursor:pointer;
+                font-weight:bold;
+            "
+        >
+            🧹 Reiniciar Asignaciones
+        </button>
+    </form>
+
+</div>
             <!-- Paneles inferiores. -->
             <section class="paneles-dashboard">
 

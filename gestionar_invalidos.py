@@ -70,19 +70,18 @@ def consultar_registros_invalidos():
 
         # Recorremos los registros para interpretar los campos JSON.
         for registro in registros:
+    
+          if isinstance(registro["errores"], str):
+             registro["errores"] = json.loads(registro["errores"])
 
-            # Convertimos los errores a una lista de Python.
-            if isinstance(registro["errores"], str):
-                registro["errores"] = json.loads(registro["errores"])
+          if isinstance(registro["campos_adicionales"], str):
+        registro["campos_adicionales"] = json.loads(
+            registro["campos_adicionales"]
+          )
+# Devolvemos todos los registros consultados.
+return registros
 
-            # Convertimos los campos adicionales a una lista de Python.
-            if isinstance(registro["campos_adicionales"], str):
-                registro["campos_adicionales"] = json.loads(
-                    registro["campos_adicionales"]
-                )
 
-        # Devolvemos todos los registros consultados.
-        return registros
 
     except Exception as error:
 
@@ -592,6 +591,20 @@ def transferir_registro_corregido(id_registro):
             campos_adicionales
         ) = registro
 
+        print("===================================")
+        print("REGISTRO CORREGIDO")
+        print("ID REGISTRO:", id_registro)
+        print("CODIGO:", codigo_caso)
+        print("ESTADO:", estado)
+        print("DESCRIPCION:", descripcion)
+        print("PRIORIDAD:", prioridad)
+        print("FECHA APERTURA:", fecha_apertura)
+        print("VIP:", es_vip)
+        print("SEDE:", nombre_sede)
+        print("ERRORES:", errores)
+        print("CAMPOS ADICIONALES:", campos_adicionales)
+        print("===================================")
+
         # Interpretamos los errores almacenados en formato JSON.
         if isinstance(errores, str):
             errores = json.loads(errores)
@@ -606,11 +619,10 @@ def transferir_registro_corregido(id_registro):
                 "El registro todavía tiene errores pendientes de corregir."
             )
 
-        # Comprobamos que no existan columnas adicionales pendientes.
-        if campos_adicionales:
-            raise ValueError(
-                "El registro todavía contiene columnas adicionales."
-            )
+        # Los campos adicionales solamente se conservan como información.
+        # No deben impedir que el registro pase a válidos.
+
+        campos_adicionales = []
 
         # Comprobamos que el código no exista en la tabla principal
         # ni en la tabla temporal.

@@ -1654,7 +1654,15 @@ def reiniciar_asignaciones():
         conexion = conectar_principal()
         cursor = conexion.cursor()
 
-        cursor.execute("DELETE FROM asignaciones")
+        cursor.execute("""
+            DELETE FROM asignaciones
+        """)
+
+        cursor.execute("""
+            UPDATE casos
+            SET estado = 'Activo'
+            WHERE estado = 'Asignado'
+        """)
 
         conexion.commit()
 
@@ -1672,8 +1680,7 @@ def reiniciar_asignaciones():
 
         return redirect(
             url_for(
-                "mostrar_dashboard",
-                 mensaje="Asignaciones reiniciadas correctamente."
+                "mostrar_dashboard",                 
             )
         )
 

@@ -104,8 +104,7 @@ def leer_csv(archivo):
     codigos_vistos = set()
 
      # Recorremos los registros comenzando después de los encabezados.
-    
-        for numero_fila, fila in enumerate(lector, start=2):
+    for numero_fila, fila in enumerate(lector, start=2):
         print("FILA LEIDA:", numero_fila, fila)
 
         # Eliminamos espacios sobrantes de cada campo.
@@ -167,17 +166,16 @@ def leer_csv(archivo):
                 codigos_vistos.add(codigo)
 
         # Validamos los campos obligatorios.
-        for columna in CAMPOS_OBLIGATORIOS:
+            for columna in CAMPOS_OBLIGATORIOS:
 
         # Comprobamos si el campo obligatorio está vacío.
             if not registro[columna]:
                 errores.append(
                     f"El campo {columna} está vacío."
                 )
-      # Comprobamos que el estado recibido exista en las equivalencias.
-      if registro["Estado"]:
-
-       if registro["Estado"] not in ESTADOS_EQUIVALENTES:
+    # Comprobamos que el estado recibido exista en las equivalencias.
+    if registro["Estado"]:
+    if registro["Estado"] not in ESTADOS_EQUIVALENTES:
 
         errores.append(
             f"El estado '{registro['Estado']}' no está reconocido."

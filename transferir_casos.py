@@ -72,18 +72,17 @@ def transferir_casos():
         print("REGISTROS ENCONTRADOS:", len(registros))
 
         for registro in registros:
-          print(
-              "CODIGO:",
-              registro[0],
-              "| SEDE:",
-              registro[10]
-          )
-
+            print(
+                "CODIGO:",
+                registro[0],
+                "| SEDE:",
+                registro[10]
+            )
          print("====================================")
 
         # Si no existen casos, finalizamos la operación.
         if not registros:
-            return {
+           return {
                 "insertados": 0,
                 "duplicados": [],
                 "eliminados_temporal": 0,
@@ -96,7 +95,8 @@ def transferir_casos():
             for registro in registros
             if not registro[10] or not str(registro[10]).strip()
         ]
-
+        print("CASOS SIN SEDE:")
+        print(casos_sin_sede)
         # Impedimos la transferencia si algún caso no tiene sede.
         if casos_sin_sede:
             raise ValueError(

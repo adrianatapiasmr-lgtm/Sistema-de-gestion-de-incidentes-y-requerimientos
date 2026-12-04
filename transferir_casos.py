@@ -50,7 +50,7 @@ def transferir_casos():
 
         # Consultamos los casos almacenados en la base temporal.
         cursor_temporal.execute("""
-            SELECT
+                SELECT
                 codigo_caso,
                 estado,
                 descripcion,
@@ -62,8 +62,7 @@ def transferir_casos():
                 fecha_registro,
                 es_vip,
                 nombre_sede
-            FROM casos_temporales
-        """)
+                FROM casos_temporales """)
 
         # Recuperamos todos los registros temporales.
         registros = cursor_temporal.fetchall()

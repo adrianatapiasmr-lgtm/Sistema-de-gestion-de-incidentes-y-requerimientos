@@ -183,7 +183,7 @@ def leer_csv(archivo):
                 # Comprobamos que la fecha tenga el formato esperado.
                 datetime.strptime(
                     registro["Fecha/hora de apertura"],
-                    "%d/%m/%y %H:%M:%S"
+                    "%d/%m/%Y %H:%M"
                 )
 
             except ValueError:

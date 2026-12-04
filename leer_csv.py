@@ -190,7 +190,7 @@ def leer_csv(archivo):
 
                 errores.append(
                     "La fecha de apertura tiene un formato inválido. "
-                    "Se esperaba DD/MM/AA HH:MM:SS."
+                    "Se esperaba DD/MM/AAAA HH:MM:SS."
                 )
 
         # Si encontramos errores, conservamos el registro como inválido.

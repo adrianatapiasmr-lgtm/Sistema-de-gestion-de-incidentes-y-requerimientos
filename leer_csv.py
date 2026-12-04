@@ -43,6 +43,7 @@ CAMPOS_OBLIGATORIOS = [
 ESTADOS_EQUIVALENTES = {
     "Activo": "Activo",
     "Asignado": "Asignado",
+    "En curso": "En curso",
     "Pendiente de cliente": "Pendiente del cliente",
     "Pendiente del cliente": "Pendiente del cliente",
     "Vencido": "Vencido",
@@ -160,20 +161,39 @@ def leer_csv(archivo):
         # Validamos los campos obligatorios.
         for columna in CAMPOS_OBLIGATORIOS:
 
-            # Comprobamos si el campo obligatorio está vacío.
+        # Comprobamos si el campo obligatorio está vacío.
             if not registro[columna]:
                 errores.append(
                     f"El campo {columna} está vacío."
                 )
-        # Comprobamos que el estado recibido exista en las equivalencias.
-        if registro["Estado"]:
-            if registro["Estado"] not in ESTADOS_EQUIVALENTES:
-                errores.append(
+    # Comprobamos que el estado recibido exista en las equivalencias.
+    if registro["Estado"]:
+
+       if registro["Estado"] not in ESTADOS_EQUIVALENTES:
+
+        errores.append(
             f"El estado '{registro['Estado']}' no está reconocido."
         )
-            else:
-            # Convertimos el estado de ServiceDesk al estado interno.
-                registro["Estado"] = ESTADOS_EQUIVALENTES[registro["Estado"]]
+
+       else:
+
+        # Convertimos el estado de ServiceDesk al estado interno.
+        registro["Estado"] = ESTADOS_EQUIVALENTES[
+            registro["Estado"]
+        ]
+
+        # Solo permitimos estados asignables.
+        ESTADOS_ASIGNABLES = [
+            "Activo",
+            "En curso",
+            "Asignado"
+        ]
+
+        if registro["Estado"] not in ESTADOS_ASIGNABLES:
+
+            errores.append(
+                f"El estado '{registro['Estado']}' no es asignable."
+            )
 
         # Validamos el formato de la fecha de apertura.
         if registro["Fecha/hora de apertura"]:
@@ -190,7 +210,7 @@ def leer_csv(archivo):
 
                 errores.append(
                     "La fecha de apertura tiene un formato inválido. "
-                    "Se esperaba DD/MM/AAAA HH:MM:SS."
+                    "Se esperaba DD/MM/AAAA HH:MM."
                 )
 
         # Si encontramos errores, conservamos el registro como inválido.

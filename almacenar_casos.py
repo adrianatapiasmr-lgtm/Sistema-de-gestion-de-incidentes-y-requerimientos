@@ -23,7 +23,7 @@ HORA_FIN = time(18, 0)
 HORAS_CUMPLIMIENTO = 8
 
 # Formato de fecha y hora recibido desde el CSV.
-FORMATO_FECHA = "%d/%m/%y %H:%M"
+FORMATO_FECHA = "%d/%m/%Y %H:%M"
 
 
 # ==================================================

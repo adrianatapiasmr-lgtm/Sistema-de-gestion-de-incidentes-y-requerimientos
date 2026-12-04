@@ -144,6 +144,12 @@ def leer_csv(archivo):
             columna: fila[posicion]
             for posicion, columna in enumerate(COLUMNAS_ESPERADAS)
         }
+        print(
+             "CODIGO:",
+             registro["ID"],
+             "| ESTADO LEIDO:",
+             repr(registro["Estado"])
+        )
 
         # Comprobamos si el código ya apareció anteriormente en el archivo.
         codigo = registro["ID"]

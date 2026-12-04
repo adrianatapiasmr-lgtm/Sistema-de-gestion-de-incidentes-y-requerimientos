@@ -103,8 +103,10 @@ def leer_csv(archivo):
     # Guardamos los códigos encontrados para detectar duplicados en el CSV.
     codigos_vistos = set()
 
-    # Recorremos los registros comenzando después de los encabezados.
-    for numero_fila, fila in enumerate(lector, start=2):
+     # Recorremos los registros comenzando después de los encabezados.
+    
+        for numero_fila, fila in enumerate(lector, start=2):
+        print("FILA LEIDA:", numero_fila, fila)
 
         # Eliminamos espacios sobrantes de cada campo.
         fila = [valor.strip() for valor in fila]
@@ -172,8 +174,8 @@ def leer_csv(archivo):
                 errores.append(
                     f"El campo {columna} está vacío."
                 )
-    # Comprobamos que el estado recibido exista en las equivalencias.
-    if registro["Estado"]:
+      # Comprobamos que el estado recibido exista en las equivalencias.
+      if registro["Estado"]:
 
        if registro["Estado"] not in ESTADOS_EQUIVALENTES:
 
@@ -239,13 +241,13 @@ def leer_csv(archivo):
             registros_validos.append(registro)
 
     # Comprobamos que el archivo contenga registros para procesar.
-    if not registros_validos and not registros_invalidos:
+if not registros_validos and not registros_invalidos:
         raise ValueError("El archivo no contiene casos para procesar.")
 
     # Devolvemos ambos grupos para continuar con el procesamiento.
-    return {
+return {
         "validos": registros_validos,
         "invalidos": registros_invalidos
-    }
+}
 
 

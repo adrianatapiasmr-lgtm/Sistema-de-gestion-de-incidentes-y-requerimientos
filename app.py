@@ -1712,6 +1712,17 @@ def eliminar_caso_asignacion():
 
         # Creamos un cursor para ejecutar las consultas.
         cursor = conexion.cursor()
+        print("================================")
+        print("CASO A ELIMINAR:", codigo_caso)
+        
+        cursor.execute("""
+        SELECT codigo_caso, estado
+        FROM casos
+        WHERE codigo_caso = %s
+        """, (codigo_caso,))
+        
+        print("CASO ENCONTRADO:", cursor.fetchone())
+        print("================================")
 
         # Eliminamos únicamente casos activos que no tengan asignación.
         cursor.execute("""

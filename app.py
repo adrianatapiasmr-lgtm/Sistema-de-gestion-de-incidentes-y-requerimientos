@@ -1694,6 +1694,7 @@ def reiniciar_asignaciones():
             
 @app.route("/eliminar-caso-asignacion", methods=["POST"])
 def eliminar_caso_asignacion():
+    print("ENTRO A ELIMINAR CASO")
 
     # Recuperamos el código del caso enviado desde el formulario.
     codigo_caso = request.form.get("codigo_caso", "").strip()

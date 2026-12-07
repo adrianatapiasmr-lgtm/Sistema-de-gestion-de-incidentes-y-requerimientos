@@ -1612,43 +1612,36 @@
         </div>
 
         <!-- Formulario para confirmar la eliminación. -->
-        <form
-            action="{{ url_for('eliminar_caso_asignacion') }}"
-            method="POST"
-        >
+        <form id="formEliminarCasoModal"
+        action="/eliminar-caso-asignacion"
+        method="POST">
 
-            <!-- Código del caso que se enviará a Flask. -->
-            <input
-                type="hidden"
-                id="inputCodigoEliminar"
-                name="codigo_caso"
-            >
+        <input
+         type="hidden"
+         id="inputCodigoEliminar"
+         name="codigo_caso">
 
-        <!-- Botones de confirmación de eliminación. -->
         <div class="modal-acciones">
+         
+          <button
+            type="button"
+            class="boton-cancelar"
+            onclick="cerrarModalEliminar()">
+            Cancelar
+          </button>
 
-            <button
-                type="button"
-                class="boton-cancelar"
-                onclick="cerrarModalEliminar()"
-            >
-                Cancelar
-            </button>
+          <button
+            type="submit"
+            class="boton-confirmar-eliminacion">
+            Eliminar caso
+          </button>
+    </div>
 
-            <button
-                type="submit"
-                class="boton-confirmar-eliminacion"
-            >
-                Eliminar caso
-            </button>
-
-        </div>
-
-        </form>
+</form>
 
     </div>
 
-</div>
+    </div>
 
     <!-- El modal se abre automáticamente cuando hay resultados de una carga. -->
     <div id="modalCargaArchivo" class="modal"

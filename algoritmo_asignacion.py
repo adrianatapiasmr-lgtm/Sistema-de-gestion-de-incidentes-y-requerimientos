@@ -1,6 +1,7 @@
 
 # Importamos las herramientas para manejar fechas, horas y duraciones.
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 # Importamos la conexión con la base de datos principal.
 from conexion import conectar_principal
@@ -20,7 +21,7 @@ def recomendar_tecnicos(codigo_caso):
         # ahora = datetime.now()
         # Simulamos un martes a las 10:00 a. m. para probar el algoritmo.
         # ahora = datetime(2026, 11, 24, 10, 0)
-        ahora = datetime.now()
+        ahora = datetime.now(ZoneInfo("America/Bogota"))
 
 
         # Convertimos el día actual al nombre utilizado en MySQL.

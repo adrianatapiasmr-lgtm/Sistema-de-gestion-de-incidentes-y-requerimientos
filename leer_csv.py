@@ -40,21 +40,28 @@ CAMPOS_OBLIGATORIOS = [
 
 # Definimos la equivalencia entre los estados de ServiceDesk
 # y los estados internos utilizados por Proyecto Aris.
+# Estados que deben ingresar al flujo de asignación.
 ESTADOS_EQUIVALENTES = {
     "Activo": "Activo",
-    "Asignado": "Asignado",
-    "En curso": "Asignado",
-    "Trabajo en curso": "Asignado",
-    "Categorizado": "Asignado",
-    "Pendiente de cliente": "Pendiente del cliente",
-    "Pendiente del cliente": "Pendiente del cliente",
-    "Vencido": "Vencido",
-    "Garantia": "Garantia",
-    "Solucionado": "Solucionado",
-    "Resuelto": "Solucionado",
-    "Completado": "Completado"
+    "Asignado": "Activo",
+    "En curso": "Activo",
+    "Trabajo en curso": "Activo",
+    "Categorizado": "Activo"
 }
 
+# Estados que deben descartarse automáticamente.
+ESTADOS_DESCARTADOS = [
+    "Pendiente de cliente",
+    "Pendiente del cliente",
+    "Resuelto",
+    "Solucionado",
+    "Garantia",
+    "En garantia",
+    "En garantía",
+    "Cerrado",
+    "Completado",
+    "Vencido"
+]
 # ==================================================
 # FUNCIÓN: LEER CSV
 # ==================================================
@@ -170,13 +177,20 @@ def leer_csv(archivo):
                 )
         # Comprobamos que el estado recibido exista en las equivalencias.
         if registro["Estado"]:
-            if registro["Estado"] not in ESTADOS_EQUIVALENTES:
-                errores.append(
-            f"El estado '{registro['Estado']}' no está reconocido."
-        )
+             estado_original = registro["Estado"].strip()
+            
+             # Estados que no deben ingresar al sistema.
+             if estado_original in ESTADOS_DESCARTADOS:
+                continue
+                 
+            # Estados válidos para asignación.
+            if estado_original not in ESTADOS_EQUIVALENTES:
+               errores.append(
+                  f"El estado '{estado_original}' no está reconocido."
+               )
             else:
             # Convertimos el estado de ServiceDesk al estado interno.
-                registro["Estado"] = ESTADOS_EQUIVALENTES[registro["Estado"]]
+                registro["Estado"] = ESTADOS_EQUIVALENTES[estado_original]
 
         # Validamos el formato de la fecha de apertura.
         if registro["Fecha/hora de apertura"]:

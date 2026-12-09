@@ -43,6 +43,9 @@ CAMPOS_OBLIGATORIOS = [
 ESTADOS_EQUIVALENTES = {
     "Activo": "Activo",
     "Asignado": "Asignado",
+    "En curso": "Asignado",
+    "Trabajo en curso": "Asignado",
+    "Categorizado": "Asignado",
     "Pendiente de cliente": "Pendiente del cliente",
     "Pendiente del cliente": "Pendiente del cliente",
     "Vencido": "Vencido",

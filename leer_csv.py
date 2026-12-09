@@ -1,4 +1,3 @@
-
 # leer_csv.py
 
 # Importamos csv para interpretar los registros del archivo.
@@ -7,14 +6,12 @@ import csv
 # Importamos io para trabajar con el contenido del archivo en memoria.
 import io
 
-# Se importa datetime
+# Se importa datetime.
 from datetime import datetime
-
 
 # ==================================================
 # CONFIGURACIÓN
 # ==================================================
-
 # Definimos los nombres de las seis columnas esperadas.
 COLUMNAS_ESPERADAS = [
     "ID",
@@ -24,7 +21,6 @@ COLUMNAS_ESPERADAS = [
     "Prioridad",
     "Fecha/hora de apertura"
 ]
-
 # Cantidad de campos que debe contener cada registro.
 CANTIDAD_COLUMNAS = len(COLUMNAS_ESPERADAS)
 
@@ -62,15 +58,10 @@ ESTADOS_DESCARTADOS = [
     "Completado",
     "Vencido"
 ]
-# ==================================================
-# FUNCIÓN: LEER CSV
-# ==================================================
-
 
 # ==================================================
 # FUNCIÓN: LEER Y CLASIFICAR CSV
 # ==================================================
-
 def leer_csv(archivo):
 
     # Comprobamos que el objeto recibido permita leer archivos.
@@ -175,21 +166,26 @@ def leer_csv(archivo):
                 errores.append(
                     f"El campo {columna} está vacío."
                 )
+
         # Comprobamos que el estado recibido exista en las equivalencias.
         if registro["Estado"]:
-             estado_original = registro["Estado"].strip()
-            
-             # Estados que no deben ingresar al sistema.
-             if estado_original in ESTADOS_DESCARTADOS:
+
+            estado_original = registro["Estado"].strip()
+
+            # Estados que no deben ingresar al sistema.
+            if estado_original in ESTADOS_DESCARTADOS:
                 continue
-                 
+
             # Estados válidos para asignación.
             if estado_original not in ESTADOS_EQUIVALENTES:
-               errores.append(
-                  f"El estado '{estado_original}' no está reconocido."
-               )
+
+                errores.append(
+                    f"El estado '{estado_original}' no está reconocido."
+                )
+
             else:
-            # Convertimos el estado de ServiceDesk al estado interno.
+
+                # Convertimos el estado de ServiceDesk al estado interno.
                 registro["Estado"] = ESTADOS_EQUIVALENTES[estado_original]
 
         # Validamos el formato de la fecha de apertura.
@@ -207,7 +203,7 @@ def leer_csv(archivo):
 
                 errores.append(
                     "La fecha de apertura tiene un formato inválido. "
-                    "Se esperaba DD/MM/AAAA HH:MM:SS."
+                    "Se esperaba DD/MM/AAAA HH:MM."
                 )
 
         # Si encontramos errores, conservamos el registro como inválido.
@@ -219,7 +215,6 @@ def leer_csv(archivo):
                 "errores": errores,
                 "campos_adicionales": fila[CANTIDAD_COLUMNAS:]
             })
-
 
         # Si no encontramos errores, clasificamos el registro como válido.
         else:
@@ -238,5 +233,3 @@ def leer_csv(archivo):
         "validos": registros_validos,
         "invalidos": registros_invalidos
     }
-
-

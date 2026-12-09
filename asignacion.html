@@ -2399,6 +2399,29 @@
     </div>
 
 <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".campo-edicion").forEach(campo => {
+        campo.hidden = true;
+    });
+
+    document.querySelectorAll(".dato-lectura").forEach(texto => {
+        texto.hidden = false;
+    });
+
+    document.querySelectorAll(".acciones-edicion").forEach(accion => {
+        accion.hidden = true;
+    });
+
+    const btnEditar = document.getElementById("btnEditarCasosValidos");
+    const btnGuardar = document.getElementById("btnGuardarTodos");
+    const btnCancelar = document.getElementById("btnCancelarEdicionCasos");
+
+    if (btnEditar) btnEditar.hidden = false;
+    if (btnGuardar) btnGuardar.hidden = true;
+    if (btnCancelar) btnCancelar.hidden = true;
+
+});
 
 // Activa la edición o cancela los cambios de los registros válidos.
 function alternarEdicionCasosValidos() {
@@ -2415,7 +2438,8 @@ function alternarEdicionCasosValidos() {
     const acciones = tabla.querySelectorAll(".acciones-edicion");
 
     // Comprobamos si la tabla ya se encuentra en modo edición.
-    const estaEditando = !campos[0].hidden;
+    const estaEditando =
+    campos.length > 0 && !campos[0].hidden;
 
     // Si se cancela, restauramos los valores originales.
     if (estaEditando) {

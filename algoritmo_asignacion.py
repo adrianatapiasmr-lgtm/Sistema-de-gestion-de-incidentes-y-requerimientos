@@ -42,11 +42,7 @@ def recomendar_tecnicos(codigo_caso):
         # Convertimos la hora actual a una duración para compararla
         # correctamente con los valores TIME que devuelve MySQL.
         hora_actual = ahora.time()
-            #hours=ahora.hour,
-            #minutes=ahora.minute,
-            #seconds=ahora.second#
-        #)
-
+    
         # Conectamos con la base de datos principal.
         conexion = conectar_principal()
 

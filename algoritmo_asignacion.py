@@ -129,6 +129,24 @@ def recomendar_tecnicos(codigo_caso):
         """, (dia_actual, caso["nombre_sede"]))
 
         tecnicos = cursor.fetchall()
+        print("========== DIAGNÓSTICO ==========")
+        print("Día consultado:", dia_actual)
+        print("Hora consultada:", hora_actual)
+        print("Sede del caso:", caso["nombre_sede"])
+        print("Caso VIP:", caso["es_vip"])
+        print("Técnicos encontrados:", len(tecnicos))
+
+        for tecnico in tecnicos:
+        print(
+        "Técnico:", tecnico["nombre"],
+        "| Activo: Sí",
+        "| VIP:", tecnico["es_vip"],
+        "| Inicio:", tecnico["hora_inicio"],
+        "| Fin:", tecnico["hora_fin"],
+        "| Carga:", tecnico["carga"]
+        )
+
+     print("================================")
 
         # Filtramos los técnicos que tienen horario vigente
         # y que todavía no alcanzan su capacidad máxima.

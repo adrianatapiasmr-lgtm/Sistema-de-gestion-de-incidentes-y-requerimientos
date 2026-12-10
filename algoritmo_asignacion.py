@@ -137,14 +137,14 @@ def recomendar_tecnicos(codigo_caso):
         print("Técnicos encontrados:", len(tecnicos))
 
         for tecnico in tecnicos:
-        print(
-        "Técnico:", tecnico["nombre"],
-        "| Activo: Sí",
-        "| VIP:", tecnico["es_vip"],
-        "| Inicio:", tecnico["hora_inicio"],
-        "| Fin:", tecnico["hora_fin"],
-        "| Carga:", tecnico["carga"]
-        )
+            print(
+            "Técnico:", tecnico["nombre"],
+            "| Activo: Sí",
+            "| VIP:", tecnico["es_vip"],
+            "| Inicio:", tecnico["hora_inicio"],
+            "| Fin:", tecnico["hora_fin"],
+            "| Carga:", tecnico["carga"]
+            )
 
         print("================================")
 

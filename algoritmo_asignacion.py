@@ -41,11 +41,11 @@ def recomendar_tecnicos(codigo_caso):
 
         # Convertimos la hora actual a una duración para compararla
         # correctamente con los valores TIME que devuelve MySQL.
-        hora_actual = timedelta(
-            hours=ahora.hour,
-            minutes=ahora.minute,
-            seconds=ahora.second
-        )
+        hora_actual = ahora.time()
+            #hours=ahora.hour,
+            #minutes=ahora.minute,
+            #seconds=ahora.second#
+        #)
 
         # Conectamos con la base de datos principal.
         conexion = conectar_principal()
@@ -69,6 +69,10 @@ def recomendar_tecnicos(codigo_caso):
         """, (codigo_caso,))
 
         caso = cursor.fetchone()
+        print("================================")
+        print("CASO ENCONTRADO:")
+        print(caso)
+        print("================================")
 
         # Comprobamos que el caso siga pendiente de asignación.
         if not caso:
@@ -129,11 +133,23 @@ def recomendar_tecnicos(codigo_caso):
         """, (dia_actual, caso["nombre_sede"]))
 
         tecnicos = cursor.fetchall()
+        
+        print("================================")
+        print("TECNICOS DE LA SEDE")
+        print(tecnicos)
+        print("================================")
         print("========== TECNICOS RECUPERADOS ==========")
 
         for tecnico in tecnicos:
             print(tecnico)
+            print(
+                 tecnico["nombre"],
+                 tecnico["hora_inicio"],
+                 tecnico["hora_fin"],
+                 tecnico["carga"]
+            )
 
+      
         print("=========================================")
         
         print("========== DIAGNÓSTICO ==========")

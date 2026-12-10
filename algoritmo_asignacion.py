@@ -129,6 +129,13 @@ def recomendar_tecnicos(codigo_caso):
         """, (dia_actual, caso["nombre_sede"]))
 
         tecnicos = cursor.fetchall()
+        print("========== TECNICOS RECUPERADOS ==========")
+
+        for tecnico in tecnicos:
+            print(tecnico)
+
+        print("=========================================")
+        
         print("========== DIAGNÓSTICO ==========")
         print("Día consultado:", dia_actual)
         print("Hora consultada:", hora_actual)

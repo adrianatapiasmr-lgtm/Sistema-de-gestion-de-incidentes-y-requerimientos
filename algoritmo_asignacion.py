@@ -146,7 +146,7 @@ def recomendar_tecnicos(codigo_caso):
         "| Carga:", tecnico["carga"]
         )
 
-     print("================================")
+        print("================================")
 
         # Filtramos los técnicos que tienen horario vigente
         # y que todavía no alcanzan su capacidad máxima.

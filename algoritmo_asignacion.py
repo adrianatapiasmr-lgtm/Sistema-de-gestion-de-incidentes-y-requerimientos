@@ -178,10 +178,10 @@ def recomendar_tecnicos(codigo_caso):
         for tecnico in tecnicos:
 
          # Solo descartamos técnicos que superen la carga máxima.
-        if tecnico["carga"] >= 10:
-            continue        
+           if tecnico["carga"] >= 10:
+              continue        
           
-        disponibles.append(tecnico)
+           disponibles.append(tecnico)
 
         # Separamos los técnicos normales y VIP.
         normales = [

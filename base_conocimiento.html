@@ -236,12 +236,12 @@
         <!-- Botones horizontales para seleccionar los manuales. -->
         <section class="botones-manuales">
 
-            <button class="boton-manual activo" type="button" data-manual="1">
-                Manual
+            <button class="boton-manual" type="button" data-manual="ntlm">
+                 Configuración NTLM
             </button>
 
-            <button class="boton-manual" type="button" data-manual="2">
-                Manual
+            <button class="boton-manual" type="button" data-manual="globalprotect">
+                GlobalProtect SASE
             </button>
 
             <button class="boton-manual" type="button" data-manual="3">
@@ -266,37 +266,78 @@
 
     </main>
 <script>
-    // Identificamos los botones de selección de manuales.
-    const botonesManuales = document.querySelectorAll(".boton-manual");
 
-    // Identificamos el área donde se mostrará el contenido.
-    const contenidoManual = document.getElementById("contenido-manual");
+const botonesManuales = document.querySelectorAll(".boton-manual");
+const contenidoManual = document.getElementById("contenido-manual");
 
-    // Recorremos los botones para detectar cuál selecciona el usuario.
-    botonesManuales.forEach(boton => {
+const manuales = {
+    ntlm: {
+        titulo: "Configuración NTLM",
+        archivo: "/static/manuales/Configuracion_NTLM.pdf",
+        tipo: "pdf"
+    },
 
-        boton.addEventListener("click", function() {
+    globalprotect: {
+        titulo: "Manual GlobalProtect SASE",
+        archivo: "/static/manuales/Manual_GlobalProtect_SASE_Ecopetrol_Actualizadov2.docx",
+        tipo: "word"
+    }
+};
 
-            // Quitamos el estado activo de todos los botones.
-            botonesManuales.forEach(elemento => {
-                elemento.classList.remove("activo");
-            });
+botonesManuales.forEach(boton => {
 
-            // Activamos visualmente el botón seleccionado.
-            this.classList.add("activo");
+    boton.addEventListener("click", function() {
 
-            // Obtenemos el identificador del manual seleccionado.
-            const numeroManual = this.dataset.manual;
-
-            // Mostramos temporalmente el identificador seleccionado.
-            contenidoManual.innerHTML = `
-                <h2>Manual ${numeroManual}</h2>
-                <p>Contenido del manual seleccionado.</p>
-            `;
-
+        botonesManuales.forEach(b => {
+            b.classList.remove("activo");
         });
 
+        this.classList.add("activo");
+
+        const manual = manuales[this.dataset.manual];
+
+        if (!manual) return;
+
+        if (manual.tipo === "pdf") {
+
+            contenidoManual.innerHTML = `
+                <h2>${manual.titulo}</h2>
+
+                <iframe
+                    src="${manual.archivo}"
+                    width="100%"
+                    height="650"
+                    style="border:none;"
+                    title="${manual.titulo}">
+                </iframe>
+
+                <p>
+                    <a href="${manual.archivo}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Abrir documento
+                    </a>
+                </p>
+            `;
+
+        } else {
+
+            contenidoManual.innerHTML = `
+                <h2>${manual.titulo}</h2>
+
+                <p>
+                    Consulta el manual de configuración
+                    de GlobalProtect SASE.
+                </p>
+
+                <a href="${manual.archivo}" download>
+                    📥 Descargar manual
+                </a>
+            `;
+        }
     });
-    </script>
+});
+
+</script>    
     </body>
     </html>

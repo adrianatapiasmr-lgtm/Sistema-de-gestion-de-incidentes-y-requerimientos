@@ -204,18 +204,19 @@ def recomendar_tecnicos(codigo_caso):
         # Definimos los técnicos candidatos según el tipo de caso.
         if bool(caso["es_vip"]):
 
-            # Los casos VIP solamente pueden asignarse a técnicos VIP.
             candidatos = vip
 
         else:
 
-            # Los casos normales priorizan técnicos normales.
             candidatos = normales.copy()
 
-            # Los VIP pueden apoyar cuando algún técnico normal
-            # alcanza nueve casos asignados.
-            if permitir_apoyo_vip:
-                candidatos.extend(vip)
+    # Si no hay técnicos normales disponibles,
+    # permitimos usar técnicos VIP.
+            if not candidatos:
+               candidatos = vip.copy()
+
+            elif permitir_apoyo_vip:
+               candidatos.extend(vip)
 
         # Ordenamos los candidatos desde la menor carga hasta la mayor.
         candidatos.sort(

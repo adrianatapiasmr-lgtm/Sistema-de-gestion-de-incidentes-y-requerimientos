@@ -174,37 +174,13 @@ def recomendar_tecnicos(codigo_caso):
         # Filtramos los técnicos que tienen horario vigente
         # y que todavía no alcanzan su capacidad máxima.
         disponibles = []
-
+        
         for tecnico in tecnicos:
 
-            # Comprobamos que tenga horario registrado para hoy.
-            if not tecnico["hora_inicio"] or not tecnico["hora_fin"]:
-                continue
-
-            print(
-                 "VALIDANDO:",
-                 tecnico["nombre"],
-                 "| tipo inicio:", type(tecnico["hora_inicio"]),
-                 "| tipo actual:", type(hora_actual),
-                 "| tipo fin:", type(tecnico["hora_fin"])
-            )
-
-            print(
-                 "HORAS:",
-                 tecnico["hora_inicio"],
-                 hora_actual,
-                 tecnico["hora_fin"]
-            )
-            # Comprobamos que la hora actual esté dentro de su jornada.
-            if not (
-                tecnico["hora_inicio"] <= hora_actual < tecnico["hora_fin"]
-            ):
-                continue
-
-            # No permitimos superar los diez casos asignados.
-            if tecnico["carga"] >= 10:
-                continue
-
+         # Solo descartamos técnicos que superen la carga máxima.
+         if tecnico["carga"] >= 10:
+            continue        
+          
             disponibles.append(tecnico)
 
         # Separamos los técnicos normales y VIP.
